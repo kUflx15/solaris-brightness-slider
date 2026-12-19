@@ -69,14 +69,6 @@ gnome-extensions enable solaris-brightness-slider@kuflx15.github.io
 | `schemas/org.gnome.shell.extensions.solaris-brightness-slider.gschema.xml` | GSettings schema (`subzero-enabled` defaults to `false`). |
 | `metadata.json` | Extension metadata supporting GNOME Shell 46 through 51. |
 
-## Updating for Future GNOME Releases (GNOME 52+)
-
-Most of the extension relies on stable ESM, `Gio.Subprocess`, `Adw`, and `St.Widget` APIs. When updating for GNOME 52+, test and check these three spots in `extension.js`:
-
-1. **`metadata.json`:** Add `"52"` to `"shell-version"`.
-2. **`_positionSliderInQuickSettings()` in `extension.js`:** Uses `quickSettings.menu._grid` and `_brightness` / `_volumeInput` / `_volumeOutput` anchors to place the slider right under Volume. If GNOME renames those private fields, the code fails safely without crashing, and updating the anchor names restores exact placement.
-3. **`SoftwareDimmer` in `extension.js`:** Adds a non-reactive black `St.Widget` to `Main.uiGroup` and keeps it raised just below `Main.screenshotUI` via `Main.uiGroup::child-added`. Check `ui/main.js` and `ui/layout.js` in the new GNOME Shell release if `Main.uiGroup` or `Main.screenshotUI` changes.
-
 ## License
 
 Licensed under the [GNU General Public License v3.0 or later](LICENSE).
