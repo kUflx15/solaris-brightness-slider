@@ -1,0 +1,16 @@
+{
+  "uuid": "solaris-brightness-slider@kuflx15.github.io",
+  "name": "Solaris Brightness Slider",
+  "description": "Adds a continuous external monitor brightness slider to GNOME Quick Settings using DDC/CI over /dev/i2c-*, with an optional sub-zero Wayland compositor dimming filter (off by default) that works alongside Night Light.",
+  "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.solaris-brightness-slider",
+  "url": "https://github.com/kUflx15/solaris-brightness-slider",
+  "version-name": "1.0.0"
+}

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.solaris-brightness-slider"
+          path="/org/gnome/shell/extensions/solaris-brightness-slider/">
+
+    <key name="subzero-enabled" type="b">
+      <default>false</default>
+      <summary>Enable sub-zero software filter</summary>
+      <description>
+        Off by default. When enabled, the lower portion of the continuous
+        brightness slider dims the screen below hardware 0% using a
+        Wayland compositor overlay that preserves Night Light.
+      </description>
+    </key>
+
+    <key name="subzero-range-percent" type="i">
+      <range min="10" max="50"/>
+      <default>30</default>
+      <summary>Sub-zero slider portion (%)</summary>
+      <description>
+        Percentage of the left side of the continuous brightness slider
+        allocated to the sub-zero software dimming filter when enabled.
+      </description>
+    </key>
+
+    <key name="max-software-dim" type="i">
+      <range min="30" max="85"/>
+      <default>75</default>
+      <summary>Maximum software filter darkness (%)</summary>
+      <description>
+        Maximum opacity percentage of the dark compositor filter at the lowest
+        slider position, preventing the screen from becoming completely black.
+      </description>
+    </key>
+
+    <key name="software-dim-level" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.0</default>
+      <summary>Saved software dim depth</summary>
+      <description>
+        Normalized depth (0.0 to 1.0) within the sub-zero dimming range.
+      </description>
+    </key>
+
+    <key name="sync-on-menu-open" type="b">
+      <default>true</default>
+      <summary>Sync hardware brightness when opening Quick Settings</summary>
+      <description>
+        Re-reads each monitor's current DDC/CI brightness when Quick Settings
+        is opened so changes made via monitor OSD buttons or other apps stay synced.
+      </description>
+    </key>
+
+    <key name="ddc-delay-ms" type="i">
+      <range min="20" max="150"/>
+      <default>45</default>
+      <summary>DDC/CI write interval (ms)</summary>
+      <description>
+        Minimum delay between consecutive DDC/CI hardware brightness writes per display.
+      </description>
+    </key>
+
+    <key name="detected-displays-json" type="s">
+      <default>'{"displays":[],"unreadableBuses":0}'</default>
+      <summary>Last discovered DDC/CI display state (internal)</summary>
+      <description>
+        Serialized JSON snapshot written by the extension so the Preferences
+        window can show detected displays and /dev/i2c-* permission diagnostics
+        without spawning subprocesses from prefs.js.
+      </description>
+    </key>
+
+    <key name="rescan-nonce" type="i">
+      <default>0</default>
+      <summary>Manual display re-scan trigger (internal)</summary>
+      <description>
+        Incremented by the Preferences window to ask the running extension to
+        re-probe /dev/i2c-* displays.
+      </description>
+    </key>
+
+  </schema>
+</schemalist>
