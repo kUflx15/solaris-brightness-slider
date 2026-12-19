@@ -42,22 +42,30 @@ sudo usermod -aG i2c "$USER"
 
 Log out and log back in after changing group membership. Also make sure **DDC/CI** is enabled in your monitor's physical OSD menu.
 
-## Building & Installing
+## Installing
 
-### Build an extensions.gnome.org (EGO) bundle
+### Option 1: Install from GitHub Releases (recommended)
+1. Download `solaris-brightness-slider@kuflx15.github.io.shell-extension.zip` from the [Releases](https://github.com/kUflx15/solaris-brightness-slider/releases) page.
+2. Install it with:
+   ```bash
+   gnome-extensions install --force solaris-brightness-slider@kuflx15.github.io.shell-extension.zip
+   ```
+3. On Wayland, log out and log back in once so GNOME Shell discovers the newly installed extension, then enable it via **Extension Manager** or:
+   ```bash
+   gnome-extensions enable solaris-brightness-slider@kuflx15.github.io
+   ```
+
+### Option 2: Build & install from source
+```bash
+git clone https://github.com/kUflx15/solaris-brightness-slider.git
+cd solaris-brightness-slider
+./install.sh
+```
+To build the `.shell-extension.zip` bundle without installing it:
 ```bash
 ./package.sh
 ```
-This runs `gnome-extensions pack` and outputs `dist/solaris-brightness-slider@kuflx15.github.io.shell-extension.zip`, ready for upload to [extensions.gnome.org](https://extensions.gnome.org/).
-
-### Install locally from source
-```bash
-./install.sh
-```
-On Wayland, log out and log back in once so GNOME Shell discovers the newly installed extension UUID, then enable it:
-```bash
-gnome-extensions enable solaris-brightness-slider@kuflx15.github.io
-```
+This outputs `dist/solaris-brightness-slider@kuflx15.github.io.shell-extension.zip`.
 
 ## Architecture Overview
 
